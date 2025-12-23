@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion / Inscription</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('imge/stock1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(44, 62, 80, 0.7);
+            z-index: 0;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-container h2 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .login-container input,
+        .login-container select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888;
+        }
+
+        .checkbox-container {
+            display: none;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2a2185;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-container button:hover {
+            background-color: #2a2185;
+        }
+
+        .forgot-password,
+        .create-account,
+        .back-to-login {
+            display: block;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #030300;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover,
+        .create-account:hover,
+        .back-to-login:hover {
+            text-decoration: underline;
+        }
+
+        .branding-message {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .features {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-around;
+            color: #2c3e50;
+        }
+
+        .features div {
+            text-align: center;
+        }
+
+        .features i {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #2a2185;
+        }
+
+        .features span {
+            display: block;
+            font-size: 13px;
+        }
+
+        #register-form {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="overlay"></div>
+<div class="login-container">
+    <h2 id="form-title">Bienvenue !</h2>
+    <div class="subtitle" id="form-subtitle">Connectez-vous pour gérer les ventes et les stocks</div>
+
+    <!-- Formulaire de connexion -->
+    <form id="login-form" action="login.php" method="POST">
+        <input type="email" name="email" placeholder="Adresse e-mail" required>
+        <div class="password-wrapper">
+            <input type="password" name="password" id="login-password" placeholder="Mot de passe" required>
+            <i class="fas fa-eye toggle-password" onclick="toggleEye(this, 'login-password')"></i>
+        </div>
+        <button type="submit">Se connecter</button>
+        <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+        <a href="#" class="create-account">Créer un compte</a>
+    </form>
+
+    <!-- Formulaire d'inscription -->
+    <form id="register-form" action="register.php" method="POST">
+        <select name="role" id="role-select" required>
+            <option value="">-- Vous êtes --</option>
+            <option value="client">Client</option>
+            <option value="vendeur">Vendeur</option>
+            <option value="fournisseur">Fournisseur</option>
+        </select>
+
+        <input type="text" name="fullname" placeholder="Nom complet" required>
+        <input type="email" name="email" placeholder="Adresse e-mail" required>
+        <input type="tel" name="phone" placeholder="Téléphone" required>
+
+        <input type="text" name="adresse" id="adresse-field" placeholder="Adresse" style="display: none;">
+
+        <div class="password-wrapper">
+            <input type="password" name="password" id="register-password" placeholder="Mot de passe" required>
+            <i class="fas fa-eye toggle-password" onclick="toggleEye(this, 'register-password')"></i>
+        </div>
+        <div class="password-wrapper">
+            <input type="password" name="confirm-password" id="register-confirm" placeholder="Confirmer le mot de passe" required>
+            <i class="fas fa-eye toggle-password" onclick="toggleEye(this, 'register-confirm')"></i>
+        </div>
+
+        <button type="submit">Créer un compte</button>
+        <a href="#" class="back-to-login">Déjà un compte ? Se connecter</a>
+    </form>
+
+    <div class="features">
+        <div>
+            <i class="fas fa-box"></i>
+            <span>Produits</span>
+        </div>
+        <div>
+            <i class="fas fa-chart-line"></i>
+            <span>Ventes</span>
+        </div>
+        <div>
+            <i class="fas fa-users"></i>
+            <span>Utilisateurs</span>
+        </div>
+    </div>
+
+    <div class="branding-message">
+        Simplifiez la gestion de votre magasin avec notre interface intuitive.
+    </div>
+</div>
+
+<script>
+    const loginForm = document.getElementById("login-form");
+    const registerForm = document.getElementById("register-form");
+    const createAccountLink = document.querySelector(".create-account");
+    const backToLoginLink = document.querySelector(".back-to-login");
+    const formTitle = document.getElementById("form-title");
+    const formSubtitle = document.getElementById("form-subtitle");
+
+    createAccountLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        loginForm.style.display = "none";
+        registerForm.style.display = "block";
+        formTitle.textContent = "Créer un compte";
+        formSubtitle.textContent = "Remplissez le formulaire pour créer un compte.";
+    });
+
+    backToLoginLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        registerForm.style.display = "none";
+        loginForm.style.display = "block";
+        formTitle.textContent = "Bienvenue !";
+        formSubtitle.textContent = "Connectez-vous pour gérer les ventes et les stocks";
+    });
+
+    const roleSelect = document.getElementById('role-select');
+    const adresseField = document.getElementById('adresse-field');
+
+    roleSelect.addEventListener('change', () => {
+        if (roleSelect.value === 'client') {
+            adresseField.style.display = 'block';
+            adresseField.required = true;
+        } else {
+            adresseField.style.display = 'none';
+            adresseField.required = false;
+        }
+    });
+
+    function toggleEye(icon, inputId) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+</script>
+</body>
+</html>
